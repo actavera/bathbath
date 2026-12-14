@@ -222,7 +222,7 @@
             <h3>What happens after I submit?</h3>
             <ol>
               <li>We contact you using your preferred method.</li>
-              <li>We confirm the bathroom, ZIP code, and a convenient appointment window.</li>
+              <li>We confirm the bathroom, address, and a convenient appointment window.</li>
               <li>A local specialist measures the space and prepares a written estimate.</li>
             </ol>
           </div>
@@ -240,12 +240,16 @@
             <input name="name" autocomplete="name" required>
           </label>
           <label>
-            Phone or email
-            <input name="contact" required>
+            Email (optional)
+            <input name="email" type="email" autocomplete="email">
           </label>
           <label>
-            ZIP code
-            <input name="zip" inputmode="numeric" autocomplete="postal-code" required>
+            Phone (optional)
+            <input name="phone" type="tel" autocomplete="tel">
+          </label>
+          <label>
+            Address
+            <input name="address" autocomplete="street-address" required>
           </label>
           <label>
             Project type
