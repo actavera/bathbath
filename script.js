@@ -118,7 +118,11 @@ function initializeAnalytics() {
       started = true;
       trackAnalyticsEvent("form_start", { page: location.pathname });
     });
-    form.addEventListener("submit", () => trackAnalyticsEvent("form_submit", { page: location.pathname }));
+    form.addEventListener("submit", () => {
+      trackAnalyticsEvent("form_submit", { page: location.pathname });
+      // Also file the lead in the CRM; the email still goes out as before.
+      navigator.sendBeacon?.("https://crm.bluerhinobath.com/api/public/leads", new URLSearchParams(new FormData(form)));
+    });
   });
 
   if (location.pathname.endsWith("/thanks.html") || location.pathname === "/thanks.html") {
